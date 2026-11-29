@@ -1,0 +1,11 @@
+# Android build intermediates (the finished APK lives in the project root)
+android/assets/
+android/gen/
+android/classes/
+android/dex/
+android/*.flata
+android/*.apk
+android/*.keystore
+android/unsigned-unaligned.apk
+android/aligned.apk
+android/*.idsig

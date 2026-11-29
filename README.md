@@ -11,6 +11,10 @@ python3 -m http.server 8765
 # visit http://127.0.0.1:8765
 ```
 
+## Android
+
+`spendracker.apk` is a signed offline WebView build of the same app. Install it on Android 6.0+ and all data stays on the device. Rebuild with `bash android/build.sh`; see `android/README.md`.
+
 ## What works
 
 - Overview with safe-to-spend, daily pace chart, month stats, envelopes and receipt-style recent spending.
