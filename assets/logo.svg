@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="512" height="512" role="img" aria-label="Spend Tracker logo">
+  <rect x="0" y="0" width="48" height="48" rx="10" fill="#06525C"/>
+  <path d="M16 8h16a2 2 0 0 1 2 2v26l-3-2-3 2-3-2-3 2-3-2-3 2V10a2 2 0 0 1 2-2z" fill="#F7F9F8"/>
+  <g stroke="#1A1D1C" stroke-width="1.6" stroke-linecap="round">
+    <path d="M20 15h12"/>
+    <path d="M20 20h8"/>
+    <path d="M20 25h10"/>
+  </g>
+  <path d="M20 31l3 3 6-7" fill="none" stroke="#06525C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="30" cy="20" r="1.2" fill="#C8452B"/>
+</svg>

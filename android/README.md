@@ -16,4 +16,5 @@ The output is written to `spendracker.apk` in the project root. The keystore is 
 
 - Content is served from `https://spendtracker.local/` via `shouldInterceptRequest`, giving WebView a stable origin for `localStorage` instead of `file://`.
 - CSV/blob downloads are handed to a small JavaScript bridge that saves the file into the app's external `Downloads` directory.
-- Minimum SDK: 23. Target SDK: 23.
+- Minimum SDK: 24. Target SDK: 35. `versionCode` is 1 and `versionName` is `1.0.0`.
+- Launcher icon is a custom receipt/check logo in `res/mipmap-*`, with vector source in `res/drawable/ic_launcher.xml` and a full-size PNG/SVG in `assets/`.
