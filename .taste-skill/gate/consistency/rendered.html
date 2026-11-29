@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-view="overview"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <title>Spend Tracker — monthly envelopes and safe-to-spend</title>
+  <meta name="description" content="Track personal spending, keep monthly envelopes on plan, and see what is safe to spend today.">
+  <meta name="theme-color" content="#f7f9f8">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2306525c'/%3E%3Cpath d='M8 10h16M8 16h16M8 22h10' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer=""></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <svg class="icon-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></symbol>
+    <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"></path><path d="M9 8h6M9 12h6"></path></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"></path><path d="m3 12 9 5 9-5M3 16l9 5 9-5"></path></symbol>
+    <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M4 9V7a3 3 0 0 1 3-3h10l3 3M20 15v2a3 3 0 0 1-3 3H7l-3-3"></path><path d="m17 4 3 3-3 3M7 20l-3-3 3-3"></path></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20V8"></path><path d="M2 20h20"></path></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06-2.83 2.83-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21h-4v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06L4.2 16.93l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3v-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87L4.2 7.07 7.03 4.2l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3h4v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06 2.83 2.83-.06.06A1.7 1.7 0 0 0 19.4 9v0a1.7 1.7 0 0 0 1.55 1H21v4h-.09A1.7 1.7 0 0 0 19.4 15Z"></path></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"></path></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"></path></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5Z"></path></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"></path></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"></path></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4 11.5-11.5Z"></path></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 3h4M6 7l1 14h10l1-14M10 11v6M14 11v6"></path></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"></path></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20L12 3Z"></path><path d="M12 9v5M12 17h.01"></path></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"></path></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M18 13l-6 6-6-6"></path></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M4 21h16"></path></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 8l5-5 5 5M4 21h16"></path></symbol>
+    <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"></rect><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 13h.01M10 13h.01M14 13h.01M18 13h.01M8 16h8"></path></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4 2v-8L3 5Z"></path></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v6M12 15v6M3 12h6M15 12h6M5.6 5.6l4.2 4.2M14.2 14.2l4.2 4.2M18.4 5.6l-4.2 4.2M9.8 14.2l-4.2 4.2"></path></symbol>
+  </svg>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation" aria-hidden="false">
+      <div class="brand">
+        <span class="brand__mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="brand__name">Spend Tracker</span>
+        <button class="btn btn--icon sidebar__close" type="button" data-action="close-menu" aria-label="Close navigation"><svg class="icon"><use href="#i-close"></use></svg></button>
+      </div>
+      <nav class="side-nav" aria-label="Sections">
+        <button class="side-nav__item" type="button" data-view-target="overview" aria-current="page" aria-label="Overview"><svg class="icon"><use href="#i-grid"></use></svg><span>Overview</span><kbd>1</kbd></button>
+        <button class="side-nav__item" type="button" data-view-target="transactions" aria-label="Transactions" aria-current="false"><svg class="icon"><use href="#i-receipt"></use></svg><span>Transactions</span><kbd>2</kbd></button>
+        <button class="side-nav__item" type="button" data-view-target="envelopes" aria-label="Envelopes" aria-current="false"><svg class="icon"><use href="#i-layers"></use></svg><span>Envelopes</span><kbd>3</kbd></button>
+        <button class="side-nav__item" type="button" data-view-target="recurring" aria-label="Recurring" aria-current="false"><svg class="icon"><use href="#i-repeat"></use></svg><span>Recurring</span><kbd>4</kbd></button>
+        <button class="side-nav__item" type="button" data-view-target="reports" aria-label="Reports" aria-current="false"><svg class="icon"><use href="#i-chart"></use></svg><span>Reports</span><kbd>5</kbd></button>
+        <button class="side-nav__item" type="button" data-view-target="settings" aria-label="Settings" aria-current="false"><svg class="icon"><use href="#i-settings"></use></svg><span>Settings</span><kbd>6</kbd></button>
+      </nav>
+      <div class="sidebar__foot">
+        <div class="demo-chip"><span class="demo-chip__dot" aria-hidden="true"></span><span>Synthetic demo data</span></div>
+        <button class="side-nav__item side-nav__item--small" type="button" data-action="shortcuts" aria-label="Keyboard shortcuts"><svg class="icon"><use href="#i-keyboard"></use></svg><span>Keyboard shortcuts</span><kbd>?</kbd></button>
+      </div>
+    </aside>
+    <button class="scrim" type="button" data-action="close-menu" aria-label="Close navigation" hidden=""></button>
+
+    <div class="main-column">
+      <header class="topbar">
+        <button class="btn btn--icon topbar__menu" type="button" data-action="open-menu" aria-label="Open navigation" aria-expanded="false"><svg class="icon"><use href="#i-menu"></use></svg></button>
+        <div class="month-switch" role="group" aria-label="Selected month">
+          <button class="btn btn--icon" type="button" data-action="prev-month" aria-label="Previous month"><svg class="icon"><use href="#i-left"></use></svg></button>
+          <span class="month-switch__label" id="month-label" aria-live="polite">November 2026</span>
+          <button class="btn btn--icon" type="button" data-action="next-month" aria-label="Next month"><svg class="icon"><use href="#i-right"></use></svg></button>
+        </div>
+        <div class="topbar__spacer"></div>
+        <button class="btn btn--secondary topbar__search" type="button" data-action="palette" aria-label="Search records and commands"><svg class="icon"><use href="#i-search"></use></svg><span>Search</span><kbd>⌘ K</kbd></button>
+        <button class="btn btn--icon" type="button" data-action="toggle-theme" aria-label="Switch to AMOLED Black theme" id="theme-toggle"><svg class="icon " aria-hidden="true"><use href="#i-moon"></use></svg></button>
+        <button class="btn btn--primary" type="button" data-action="new-expense" aria-label="Add expense"><svg class="icon"><use href="#i-plus"></use></svg><span>Add expense</span></button>
+      </header>
+
+      <main id="main" tabindex="-1">
+        <section class="view" id="view-overview" data-view-panel="overview" aria-labelledby="overview-title">
+          <div class="page-head">
+            <div><h1 id="overview-title">Overview</h1><p class="page-head__sub" id="overview-subtitle">November 2026 · 51 records · $3,592 spent</p></div>
+          </div>
+          <div class="overview-grid">
+            <article class="panel panel--safe">
+              <h2>Safe to spend today</h2>
+              <p class="safe-figure" id="safe-figure">$236.11</p>
+              <p class="safe-note" id="safe-note">$708.32 left across 3 days, with $0.00 held for recurring items.</p>
+              <div class="chart-head"><span>Daily spend against allowance</span><span id="pace-legend">Allowance $24 a day</span></div>
+              <div class="chart chart--pace" id="pace-chart"><svg viewBox="0 0 640 132" role="img" aria-label="Daily spending bars for November 2026 against the daily allowance"><line x1="0" y1="112" x2="640" y2="112" stroke="var(--line)" stroke-width="1"></line><line x1="0" y1="110.41" x2="640" y2="110.41" stroke="var(--accent)" stroke-width="1" stroke-dasharray="4 4" opacity=".7"></line><rect x="1.00" y="111.25" width="19.33" height="1.00" rx="1.5" fill="var(--series-1)"><title>Nov 1: $11.14</title></rect><rect x="22.33" y="8.00" width="19.33" height="104.00" rx="1.5" fill="var(--danger)"><title>Nov 2: $1,545.30</title></rect><rect x="43.67" y="111.21" width="19.33" height="1.00" rx="1.5" fill="var(--series-1)"><title>Nov 3: $11.67</title></rect><rect x="65.00" y="99.83" width="19.33" height="12.17" rx="1.5" fill="var(--danger)"><title>Nov 4: $180.77</title></rect><rect x="86.33" y="112.00" width="19.33" height="1.00" rx="1.5" fill="var(--series-1)"><title>Nov 5: $0.00</title></rect><rect x="107.67" y="99.40" width="19.33" height="12.60" rx="1.5" fill="var(--danger)"><title>Nov 6: $187.25</title></rect><rect x="129.00" y="111.27" width="19.33" height="1.00" rx="1.5" fill="var(--series-1)"><title>Nov 7: $10.84</title></rect><rect x="150.33" y="107.90" width="19.33" height="4.10" rx="1.5" fill="var(--danger)"><title>Nov 8: $60.87</title></rect><rect x="171.67" y="108.36" width="19.33" height="3.64" rx="1.5" fill="var(--danger)"><title>Nov 9: $54.03</title></rect><rect x="193.00" y="106.79" width="19.33" height="5.21" rx="1.5" fill="var(--danger)"><title>Nov 10: $77.48</title></rect><rect x="214.33" y="106.97" width="19.33" height="5.03" rx="1.5" fill="var(--danger)"><title>Nov 11: $74.76</title></rect><rect x="235.67" y="104.09" width="19.33" height="7.91" rx="1.5" fill="var(--danger)"><title>Nov 12: $117.46</title></rect><rect x="257.00" y="105.44" width="19.33" height="6.56" rx="1.5" fill="var(--danger)"><title>Nov 13: $97.49</title></rect><rect x="278.33" y="108.08" width="19.33" height="3.92" rx="1.5" fill="var(--danger)"><title>Nov 14: $58.30</title></rect><rect x="299.67" y="112.00" width="19.33" height="1.00" rx="1.5" fill="var(--series-1)"><title>Nov 15: $0.00</title></rect><rect x="321.00" y="112.00" width="19.33" height="1.00" rx="1.5" fill="var(--series-1)"><title>Nov 16: $0.00</title></rect><rect x="342.33" y="112.00" width="19.33" height="1.00" rx="1.5" fill="var(--series-1)"><title>Nov 17: $0.00</title></rect><rect x="363.67" y="102.66" width="19.33" height="9.34" rx="1.5" fill="var(--danger)"><title>Nov 18: $138.82</title></rect><rect x="385.00" y="104.00" width="19.33" height="8.00" rx="1.5" fill="var(--danger)"><title>Nov 19: $118.88</title></rect><rect x="406.33" y="99.67" width="19.33" height="12.33" rx="1.5" fill="var(--danger)"><title>Nov 20: $183.23</title></rect><rect x="427.67" y="112.00" width="19.33" height="1.00" rx="1.5" fill="var(--series-1)"><title>Nov 21: $0.00</title></rect><rect x="449.00" y="105.30" width="19.33" height="6.70" rx="1.5" fill="var(--danger)"><title>Nov 22: $99.48</title></rect><rect x="470.33" y="99.68" width="19.33" height="12.32" rx="1.5" fill="var(--danger)"><title>Nov 23: $183.12</title></rect><rect x="491.67" y="110.29" width="19.33" height="1.71" rx="1.5" fill="var(--series-1)"><title>Nov 24: $25.44</title></rect><rect x="513.00" y="107.92" width="19.33" height="4.08" rx="1.5" fill="var(--danger)"><title>Nov 25: $60.59</title></rect><rect x="534.33" y="102.23" width="19.33" height="9.77" rx="1.5" fill="var(--danger)"><title>Nov 26: $145.12</title></rect><rect x="555.67" y="105.02" width="19.33" height="6.98" rx="1.5" fill="var(--danger)"><title>Nov 27: $103.64</title></rect><rect x="577.00" y="108.90" width="19.33" height="3.10" rx="1.5" fill="var(--danger)"><title>Nov 28: $46.00</title></rect><text x="0" y="128" fill="var(--muted)" font-size="10" font-family="var(--font-sans)">1</text><text x="640" y="128" text-anchor="end" fill="var(--muted)" font-size="10" font-family="var(--font-sans)">30</text></svg></div>
+            </article>
+            <article class="panel">
+              <h2>Month summary</h2>
+              <dl class="stat-list" id="month-stats"><div class=""><dt>Plan total</dt><dd>$4,300</dd></div><div class=""><dt>Spent</dt><dd>$3,592</dd></div><div class="is-positive"><dt>Left in plan</dt><dd>$708</dd></div><div class=""><dt>Vs previous month</dt><dd>+2.0%</dd></div></dl>
+            </article>
+            <article class="panel">
+              <div class="panel__head"><h2>Envelopes</h2><button class="link-btn" type="button" data-view-target="envelopes">View all <svg class="icon"><use href="#i-right"></use></svg></button></div>
+              <div id="overview-envelopes" class="mini-envelopes"><div class="mini-envelope ">
+        <div class="mini-envelope__top"><span class="mini-envelope__name"><span class="dot" style="--dot:#795b62"></span>Home</span><span class="mini-envelope__value">$1,648 / $1,720</span></div>
+        <div class="mini-envelope__bar"><span style="width:95.8%;--bar-color:#795b62"></span></div>
+      </div><div class="mini-envelope ">
+        <div class="mini-envelope__top"><span class="mini-envelope__name"><span class="dot" style="--dot:#0e7c86"></span>Groceries</span><span class="mini-envelope__value">$611 / $750</span></div>
+        <div class="mini-envelope__bar"><span style="width:81.5%;--bar-color:#0e7c86"></span></div>
+      </div><div class="mini-envelope ">
+        <div class="mini-envelope__top"><span class="mini-envelope__name"><span class="dot" style="--dot:#b26a3c"></span>Dining</span><span class="mini-envelope__value">$346 / $420</span></div>
+        <div class="mini-envelope__bar"><span style="width:82.3%;--bar-color:#b26a3c"></span></div>
+      </div><div class="mini-envelope ">
+        <div class="mini-envelope__top"><span class="mini-envelope__name"><span class="dot" style="--dot:#2e6f9e"></span>Shopping</span><span class="mini-envelope__value">$269 / $380</span></div>
+        <div class="mini-envelope__bar"><span style="width:70.7%;--bar-color:#2e6f9e"></span></div>
+      </div><div class="mini-envelope ">
+        <div class="mini-envelope__top"><span class="mini-envelope__name"><span class="dot" style="--dot:#3a6d72"></span>Subscriptions</span><span class="mini-envelope__value">$175 / $220</span></div>
+        <div class="mini-envelope__bar"><span style="width:79.7%;--bar-color:#3a6d72"></span></div>
+      </div></div>
+            </article>
+            <article class="panel panel--receipt">
+              <div class="panel__head"><h2>Recent spending</h2><button class="link-btn" type="button" data-view-target="transactions">All transactions <svg class="icon"><use href="#i-right"></use></svg></button></div>
+              <div id="overview-receipt" class="receipt"><div class="receipt__group"><span>Today</span><span>$46</span></div><div class="receipt__row  receipt__tear">
+        <span class="receipt__name"><span class="dot" style="--dot:#8a6c36"></span><strong>Kiosk Roasters</strong><small>Coffee</small></span>
+        <span class="receipt__amount">−$46.00</span>
+        <span class="receipt__balance">$5,409</span>
+      </div><div class="receipt__group"><span>Nov 27</span><span>$104</span></div><div class="receipt__row  ">
+        <span class="receipt__name"><span class="dot" style="--dot:#8a6c36"></span><strong>Station Coffee</strong><small>Coffee</small></span>
+        <span class="receipt__amount">−$11.64</span>
+        <span class="receipt__balance">$5,455</span>
+      </div><div class="receipt__row  ">
+        <span class="receipt__name"><span class="dot" style="--dot:#b26a3c"></span><strong>Juniper Kitchen</strong><small>Dining</small></span>
+        <span class="receipt__amount">−$92.00</span>
+        <span class="receipt__balance">$5,467</span>
+      </div><div class="receipt__group"><span>Nov 26</span><span>$145</span></div><div class="receipt__row  ">
+        <span class="receipt__name"><span class="dot" style="--dot:#0e7c86"></span><strong>Corner Market</strong><small>Groceries</small></span>
+        <span class="receipt__amount">−$41.95</span>
+        <span class="receipt__balance">$5,594</span>
+      </div><div class="receipt__row  ">
+        <span class="receipt__name"><span class="dot" style="--dot:#b26a3c"></span><strong>Lunch Counter</strong><small>Dining</small></span>
+        <span class="receipt__amount">−$67.92</span>
+        <span class="receipt__balance">$5,636</span>
+      </div><div class="receipt__row  ">
+        <span class="receipt__name"><span class="dot" style="--dot:#466b5d"></span><strong>Book Shop</strong><small>Entertainment</small></span>
+        <span class="receipt__amount">−$35.25</span>
+        <span class="receipt__balance">$5,559</span>
+      </div><div class="receipt__group"><span>Nov 25</span><span>$38</span></div><div class="receipt__row  ">
+        <span class="receipt__name"><span class="dot" style="--dot:#2e6f9e"></span><strong>City Outfitters</strong><small>Shopping</small></span>
+        <span class="receipt__amount">−$37.59</span>
+        <span class="receipt__balance">$5,704</span>
+      </div></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="view-transactions" data-view-panel="transactions" aria-labelledby="transactions-title" hidden="">
+          <div class="page-head"><div><h1 id="transactions-title">Transactions</h1><p class="page-head__sub" id="transactions-subtitle">November 2026 · search, filter and edit any record in this month.</p></div></div>
+          <div class="toolbar">
+            <label class="field field--search"><span class="field__label">Search transactions</span><span class="field__control"><svg class="icon"><use href="#i-search"></use></svg><input id="tx-search" type="search" placeholder="Merchant, note or category" autocomplete="off"></span></label>
+            <label class="field"><span class="field__label">Envelope</span><select id="tx-category" data-signature="&lt;option value=&quot;groceries&quot;&gt;Groceries&lt;/option&gt;&lt;option value=&quot;dining&quot;&gt;Dining&lt;/option&gt;&lt;option value=&quot;coffee&quot;&gt;Coffee&lt;/option&gt;&lt;option value=&quot;shopping&quot;&gt;Shopping&lt;/option&gt;&lt;option value=&quot;transport&quot;&gt;Transport&lt;/option&gt;&lt;option value=&quot;home&quot;&gt;Home&lt;/option&gt;&lt;option value=&quot;subscriptions&quot;&gt;Subscriptions&lt;/option&gt;&lt;option value=&quot;health&quot;&gt;Health&lt;/option&gt;&lt;option value=&quot;entertainment&quot;&gt;Entertainment&lt;/option&gt;&lt;option value=&quot;other&quot;&gt;Other&lt;/option&gt;"><option value="">All envelopes</option><option value="groceries">Groceries</option><option value="dining">Dining</option><option value="coffee">Coffee</option><option value="shopping">Shopping</option><option value="transport">Transport</option><option value="home">Home</option><option value="subscriptions">Subscriptions</option><option value="health">Health</option><option value="entertainment">Entertainment</option><option value="other">Other</option></select></label>
+            <label class="field"><span class="field__label">Type</span><select id="tx-type"><option value="">All types</option><option value="expense">Expenses</option><option value="income">Income</option></select></label>
+            <label class="field"><span class="field__label">Sort by</span><select id="tx-sort"><option value="date-desc">Newest first</option><option value="date-asc">Oldest first</option><option value="amount-desc">Highest amount</option><option value="amount-asc">Lowest amount</option><option value="merchant">Merchant A–Z</option></select></label>
+            <button class="btn btn--secondary toolbar__clear" type="button" data-action="clear-filters"><svg class="icon"><use href="#i-filter"></use></svg><span>Clear filters</span></button>
+          </div>
+          <p class="result-line" id="tx-result" role="status">51 records · $3,591.68 spent · $4,378.00 income</p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <caption class="sr-only">Transactions for the selected month, with a running balance</caption>
+              <thead><tr><th scope="col" aria-sort="descending"><button type="button" data-sort="date">Date</button></th><th scope="col" aria-sort="none"><button type="button" data-sort="merchant">Merchant</button></th><th scope="col">Envelope</th><th scope="col" aria-sort="none"><button type="button" data-sort="amount">Amount</button></th><th scope="col">Balance</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+              <tbody id="tx-rows"><tr data-id="mx0sw4ts-jfd8a1" class="">
+      <td data-label="Date">Nov 28</td>
+      <td data-label="Merchant"><span class="cell-merchant"><span class="dot" style="--dot:#8a6c36"></span><span><strong>Kiosk Roasters</strong><small>Guest coffees</small></span></span></td>
+      <td data-label="Envelope"><span class="tag">Coffee</span></td>
+      <td data-label="Amount" class="num ">−$46.00</td>
+      <td data-label="Balance" class="num">$5,409.39</td>
+      <td data-label="Actions"><span class="row-actions"><button class="btn btn--icon" type="button" data-action="edit-expense" data-id="mx0sw4ts-jfd8a1" aria-label="Edit Kiosk Roasters"><svg class="icon " aria-hidden="true"><use href="#i-edit"></use></svg></button><button class="btn btn--icon" type="button" data-action="delete-expense" data-id="mx0sw4ts-jfd8a1" aria-label="Delete Kiosk Roasters"><svg class="icon " aria-hidden="true"><use href="#i-trash"></use></svg></button></span></td>
+    </tr><tr data-id="mx0sw4ts-dqsv64" class="tear-after">
+      <td data-label="Date">Nov 27</td>
+      <td data-label="Merchant"><span class="cell-merchant"><span class="dot" style="--dot:#b26a3c"></span><span><strong>Juniper Kitchen</strong><small>Dinner with friends</small></span></span></td>
+      <td data-label="Envelope"><span class="tag">Dining</span></td>
+      <td data-label="Amount" class="num ">−$92.00</td>
+      <td data-label="Balance" class="num">$5,467.03</td>
+      <td data-label="Actions"><span class="row-actions"><button class="btn btn--icon" type="button" data-action="edit-expense" data-id="mx0sw4ts-dqsv64" aria-label="Edit Juniper Kitchen"><svg class="icon " aria-hidden="true"><use href="#i-edit"></use></svg></button><button class="btn btn--icon" type="button" data-action="delete-expense" data-id="mx0sw4ts-dqsv64" aria-label="Delete Juniper Kitchen"><svg class="icon " aria-hidden="true"><use href="#i-trash"></use></svg></button></span></td>
+    </tr><tr data-id="mx0sw4ts-vykn4y" class="">
+      <td data-label="Date">Nov 27</td>
+      <td data-label="Merchant"><span class="cell-merchant"><span class="dot" style="--dot:#8a6c36"></span><span><strong>Station Coffee</strong></span></span></td>
+      <td data-label="Envelope"><span class="tag">Coffee</span></td>
+      <td data-label="Amount" class="num ">−$11.64</td>
+      <td data-label="Balance" class="num">$5,455.39</td>
+      <td data-label="Actions"><span class="row-actions"><button class="btn btn--icon" type="button" data-action="edit-expense" data-id="mx0sw4ts-vykn4y" aria-label="Edit Station Coffee"><svg class="icon " aria-hidden="true"><use href="#i-edit"></use></svg></button><button class="btn btn--icon" type="button" data-action="delete-expense" data-id="mx0sw4ts-vykn4y" aria-label="Delete Station Coffee"><svg class="icon " aria-hidden="true"><use href="#i-trash"></use></svg></button></span></td>
+    </tr><tr data-id="mx0sw4tr-uj5zqv" class="">
+      <td data-label="Date">Nov 26</td>
+      <td data-label="Merchant"><span class="cell-merchant"><span class="dot" style="--dot:#b26a3c"></span><span><strong>Lunch Counter</strong></span></span></td>
+      <td data-label="Envelope"><span class="tag">Dining</span></td>
+      <td data-label="Amount" class="num ">−$67.92</td>
+      <td data-label="Balance" class="num">$5,636.23</td>
+      <td data-label="Actions"><span class="row-actions"><button class="btn btn--icon" type="button" data-action="edit-expense" data-id="mx0sw4tr-uj5zqv" aria-label="Edit Lunch Counter"><svg class="icon " aria-hidden="true"><use href="#i-edit"></use></svg></button><button class="btn btn--icon" type="button" data-action="delete-expense" data-id="mx0sw4tr-uj5zqv" aria-label="Delete Lunch Counter"><svg class="icon " aria-hidden="true"><use href="#i-trash"></use></svg></button></span></td>
+    </tr><tr data-id="mx0sw4tr-ydego3" class="">
+      <td data-label="Date">Nov 26</td>
+      <td data-label="Merchant"><span class="cell-merchant"><span class="dot" style="--dot:#0e7c86"></span><span><strong>Corner Market</strong></span></span></td>
+      <td data-label="Envelope"><span class="tag">Groceries</span></td>
+      <td data-label="Amount" class="num ">−$41.95</td>
+      <td data-label="Balance" class="num">$5,594.28</td>
+      <td data-label="Actions"><span class="row-actions"><button class="btn btn--icon" type="button" data-action="edit-expense" data-id="mx0sw4tr-ydego3" aria-label="Edit Corner Market"><svg class="icon " aria-hidden="true"><use href="#i-edit"></use></svg></button><button class="btn btn--icon" type="button" data-action="delete-expense" data-id="mx0sw4tr-ydego3" aria-label="Delete Corner Market"><svg class="icon " aria-hidden="true"><use href="#i-trash"></use></svg></button></span></td>
+    </tr><tr data-id="mx0sw4ts-jqugki" class="">
+      <td data-label="Date">Nov 26</td>
+      <td data-label="Merchant"><span class="cell-merchant"><span class="dot" style="--dot:#466b5d"></span><span><strong>Book Shop</strong></span></span></td>
+      <td data-label="Envelope"><span class="tag">Entertainment</span></td>
+      <td data-label="Amount" class="num ">−$35.25</td>
+      <td data-label="Balance" class="num">$5,559.03</td>
+      <td data-label="Actions"><span class="row-actions"><button class="btn btn--icon" type="button" data-action="edit-expense" data-id="mx0sw4ts-jqugki" aria-label="Edit Book Shop"><svg class="icon " aria-hidden="true"><use href="#i-edit"></use></svg></button><button class="btn btn--icon" type="button" data-action="delete-expense" data-id="mx0sw4ts-jqugki" aria-label="Delete Book Shop"><svg class="icon " aria-hidden="true"><use href="#i-trash"></use></svg></button></span></td>
+    </tr><tr data-id="mx0sw4ts-74p17l" class="">
+      <td data-label="Date">Nov 25</td>
+      <td data-label="Merchant"><span class="cell-merchant"><span class="dot" style="--dot:#6b7a31"></span><span><strong>Charity Donation</strong></span></span></td>
+      <td data-label="Envelope"><span class="tag">Other</span></td>
+      <td data-label="Amount" class="num ">−$23.00</td>
+      <td data-label="Balance" class="num">$5,741.74</td>
+      <td data-label="Actions"><span class="row-actions"><button class="btn btn--icon" type="button" data-action="edit-expense" data-id="mx0sw4ts-74p17l" aria-label="Edit Charity Donation"><svg class="icon " aria-hidden="true"><use href="#i-edit"></use></svg></button><button class="btn btn--icon" type="button" data-action="delete-expense" data-id="mx0sw4ts-74p17l" aria-label="Delete Charity Donation"><svg class="icon " aria-hidden="true"><use href="#i-trash"></use></svg></button></span></td>
+    </tr><tr data-id="mx0sw4ts-n8a6s2" class="">
+      <td data-label="Date">Nov 25</td>
+      <td data-label="Merchant"><span class="cell-merchant"><span class="dot" style="--dot:#2e6f9e"></span><span><strong>City Outfitters</strong></span></span></td>
+      <td data-label="Envelope"><span class="tag">Shopping</span></td>
+      <td data-label="Amount" class="num ">−$37.59</td>
+      <td data-label="Balance" class="num">$5,704.15</td>
+      <td data-label="Actions"><span class="row-actions"><button class="btn btn--icon" type="button" data-action="edit-expense" data-id="mx0sw4ts-n8a6s2" aria-label="Edit City Outfitters"><svg class="icon " aria-hidden="true"><use href="#i-edit"></use></svg></button><button class="btn btn--icon" type="button" data-action="delete-expense" data-id="mx0sw4ts-n8a6s2" aria-label="Delete City Outfitters"><svg class="icon " aria-hidden="true"><use href="#i-trash"></use></svg></button></span></td>
+    </tr><tr data-id="mx0sw4tr-8kzock" class="">
+      <td data-label="Date">Nov 24</td>
+      <td data-label="Merchant"><span class="cell-merchant"><span class="dot" style="--dot:#b26a3c"></span><span><strong>The Tavern</strong><small>Weekend</small></span></span></td>
+      <td data-label="Envelope"><span class="tag">Dining</span></td>
+      <td data-label="Amount" class="num ">−$14.44</td>
+      <td data-label="Balance" class="num">$5,775.74</td>
+      <td data-label="Actions"><span class="row-actions"><button class="btn btn--icon" type="button" data-action="edit-expense" data-id="mx0sw4tr-8kzock" aria-label="Edit The Tavern"><svg class="icon " aria-hidden="true"><use href="#i-edit"></use></svg></button><button class="btn btn--icon" type="button" data-action="delete-expense" data-id="mx0sw4tr-8kzock" aria-label="Delete The Tavern"><svg class="icon " aria-hidden="true"><use href="#i-trash"></use></svg></button></span></td>
+    </tr><tr data-id="mx0sw4tr-klbo55" class="">
+      <td data-label="Date">Nov 24</td>
+      <td data-label="Merchant"><span class="cell-merchant"><span class="dot" style="--dot:#3a6d72"></span><span><strong>Music Subscription</strong></span></span></td>
+      <td data-label="Envelope"><span class="tag">Subscriptions</span></td>
+      <td data-label="Amount" class="num ">−$11.00</td>
+      <td data-label="Balance" class="num">$5,764.74</td>
+      <td data-label="Actions"><span class="row-actions"><button class="btn btn--icon" type="button" data-action="edit-expense" data-id="mx0sw4tr-klbo55" aria-label="Edit Music Subscription"><svg class="icon " aria-hidden="true"><use href="#i-edit"></use></svg></button><button class="btn btn--icon" type="button" data-action="delete-expense" data-id="mx0sw4tr-klbo55" aria-label="Delete Music Subscription"><svg class="icon " aria-hidden="true"><use href="#i-trash"></use></svg></button></span></td>
+    </tr><tr data-id="mx0sw4tr-6qi9e8" class="">
+      <td data-label="Date">Nov 23</td>
+      <td data-label="Merchant"><span class="cell-merchant"><span class="dot" style="--dot:#0e7c86"></span><span><strong>Rivera Foods</strong></span></span></td>
+      <td data-label="Envelope"><span class="tag">Groceries</span></td>
+      <td data-label="Amount" class="num ">−$89.71</td>
+      <td data-label="Balance" class="num">$5,883.59</td>
+      <td data-label="Actions"><span class="row-actions"><button class="btn btn--icon" type="button" data-action="edit-expense" data-id="mx0sw4tr-6qi9e8" aria-label="Edit Rivera Foods"><svg class="icon " aria-hidden="true"><use href="#i-edit"></use></svg></button><button class="btn btn--icon" type="button" data-action="delete-expense" data-id="mx0sw4tr-6qi9e8" aria-label="Delete Rivera Foods"><svg class="icon " aria-hidden="true"><use href="#i-trash"></use></svg></button></span></td>
+    </tr><tr data-id="mx0sw4tr-jyud0q" class="">
+      <td data-label="Date">Nov 23</td>
+      <td data-label="Merchant"><span class="cell-merchant"><span class="dot" style="--dot:#0e7c86"></span><span><strong>Corner Market</strong></span></span></td>
+      <td data-label="Envelope"><span class="tag">Groceries</span></td>
+      <td data-label="Amount" class="num ">−$62.41</td>
+      <td data-label="Balance" class="num">$5,821.18</td>
+      <td data-label="Actions"><span class="row-actions"><button class="btn btn--icon" type="button" data-action="edit-expense" data-id="mx0sw4tr-jyud0q" aria-label="Edit Corner Market"><svg class="icon " aria-hidden="true"><use href="#i-edit"></use></svg></button><button class="btn btn--icon" type="button" data-action="delete-expense" data-id="mx0sw4tr-jyud0q" aria-label="Delete Corner Market"><svg class="icon " aria-hidden="true"><use href="#i-trash"></use></svg></button></span></td>
+    </tr><tr data-id="mx0sw4ts-oannpi" class="">
+      <td data-label="Date">Nov 23</td>
+      <td data-label="Merchant"><span class="cell-merchant"><span class="dot" style="--dot:#4f7a4a"></span><span><strong>Fuel Stop</strong></span></span></td>
+      <td data-label="Envelope"><span class="tag">Transport</span></td>
+      <td data-label="Amount" class="num ">−$31.00</td>
+      <td data-label="Balance" class="num">$5,790.18</td>
+      <td data-label="Actions"><span class="row-actions"><button class="btn btn--icon" type="button" data-action="edit-expense" data-id="mx0sw4ts-oannpi" aria-label="Edit Fuel Stop"><svg class="icon " aria-hidden="true"><use href="#i-edit"></use></svg></button><button class="btn btn--icon" type="button" data-action="delete-expense" data-id="mx0sw4ts-oannpi" aria-label="Delete Fuel Stop"><svg class="icon " aria-hidden="true"><use href="#i-trash"></use></svg></button></span></td>
+    </tr><tr data-id="mx0sw4tr-aedvqh" class="">
+      <td data-label="Date">Nov 22</td>
+      <td data-label="Merchant"><span class="cell-merchant"><span class="dot" style="--dot:#0e7c86"></span><span><strong>Weekend Market</strong></span></span></td>
+      <td data-label="Envelope"><span class="tag">Groceries</span></td>
+      <td data-label="Amount" class="num ">−$68.23</td>
+      <td data-label="Balance" class="num">$6,004.55</td>
+      <td data-label="Actions"><span class="row-actions"><button class="btn btn--icon" type="button" data-action="edit-expense" data-id="mx0sw4tr-aedvqh" aria-label="Edit Weekend Market"><svg class="icon " aria-hidden="true"><use href="#i-edit"></use></svg></button><button class="btn btn--icon" type="button" data-action="delete-expense" data-id="mx0sw4tr-aedvqh" aria-label="Delete Weekend Market"><svg class="icon " aria-hidden="true"><use href="#i-trash"></use></svg></button></span></td>
+    </tr><tr data-id="mx0sw4ts-gile2h" class="">
+      <td data-label="Date">Nov 22</td>
+      <td data-label="Merchant"><span class="cell-merchant"><span class="dot" style="--dot:#3a6d72"></span><span><strong>Cloud Storage</strong></span></span></td>
+      <td data-label="Envelope"><span class="tag">Subscriptions</span></td>
+      <td data-label="Amount" class="num ">−$20.08</td>
+      <td data-label="Balance" class="num">$5,984.47</td>
+      <td data-label="Actions"><span class="row-actions"><button class="btn btn--icon" type="button" data-action="edit-expense" data-id="mx0sw4ts-gile2h" aria-label="Edit Cloud Storage"><svg class="icon " aria-hidden="true"><use href="#i-edit"></use></svg></button><button class="btn btn--icon" type="button" data-action="delete-expense" data-id="mx0sw4ts-gile2h" aria-label="Delete Cloud Storage"><svg class="icon " aria-hidden="true"><use href="#i-trash"></use></svg></button></span></td>
+    </tr><tr data-id="mx0sw4ts-vnflw6" class="">
+      <td data-label="Date">Nov 22</td>
+      <td data-label="Merchant"><span class="cell-merchant"><span class="dot" style="--dot:#4f7a4a"></span><span><strong>Bike Shop</strong></span></span></td>
+      <td data-label="Envelope"><span class="tag">Transport</span></td>
+      <td data-label="Amount" class="num ">−$11.17</td>
+      <td data-label="Balance" class="num">$5,973.30</td>
+      <td data-label="Actions"><span class="row-actions"><button class="btn btn--icon" type="button" data-action="edit-expense" data-id="mx0sw4ts-vnflw6" aria-label="Edit Bike Shop"><svg class="icon " aria-hidden="true"><use href="#i-edit"></use></svg></button><button class="btn btn--icon" type="button" data-action="delete-expense" data-id="mx0sw4ts-vnflw6" aria-label="Delete Bike Shop"><svg class="icon " aria-hidden="true"><use href="#i-trash"></use></svg></button></span></td>
+    </tr><tr data-id="mx0sw4tr-1xz4mt" class="">
+      <td data-label="Date">Nov 20</td>
+      <td data-label="Merchant"><span class="cell-merchant"><span class="dot" style="--dot:#b26a3c"></span><span><strong>Lunch Counter</strong></span></span></td>
+      <td data-label="Envelope"><span class="tag">Dining</span></td>
+      <td data-label="Amount" class="num ">−$48.05</td>
+      <td data-label="Balance" class="num">$6,207.96</td>
+      <td data-label="Actions"><span class="row-actions"><button class="btn btn--icon" type="button" data-action="edit-expense" data-id="mx0sw4tr-1xz4mt" aria-label="Edit Lunch Counter"><svg class="icon " aria-hidden="true"><use href="#i-edit"></use></svg></button><button class="btn btn--icon" type="button" data-action="delete-expense" data-id="mx0sw4tr-1xz4mt" aria-label="Delete Lunch Counter"><svg class="icon " aria-hidden="true"><use href="#i-trash"></use></svg></button></span></td>
+    </tr><tr data-id="mx0sw4ts-fx65s2" class="">
+      <td data-label="Date">Nov 20</td>
+      <td data-label="Merchant"><span class="cell-merchant"><span class="dot" style="--dot:#795b62"></span><span><strong>Cleaning Supply</strong></span></span></td>
+      <td data-label="Envelope"><span class="tag">Home</span></td>
+      <td data-label="Amount" class="num ">−$58.10</td>
+      <td data-label="Balance" class="num">$6,149.86</td>
+      <td data-label="Actions"><span class="row-actions"><button class="btn btn--icon" type="button" data-action="edit-expense" data-id="mx0sw4ts-fx65s2" aria-label="Edit Cleaning Supply"><svg class="icon " aria-hidden="true"><use href="#i-edit"></use></svg></button><button class="btn btn--icon" type="button" data-action="delete-expense" data-id="mx0sw4ts-fx65s2" aria-label="Delete Cleaning Supply"><svg class="icon " aria-hidden="true"><use href="#i-trash"></use></svg></button></span></td>
+    </tr><tr data-id="mx0sw4ts-knwj8l" class="">
+      <td data-label="Date">Nov 20</td>
+      <td data-label="Merchant"><span class="cell-merchant"><span class="dot" style="--dot:#795b62"></span><span><strong>Garden Centre</strong></span></span></td>
+      <td data-label="Envelope"><span class="tag">Home</span></td>
+      <td data-label="Amount" class="num ">−$65.16</td>
+      <td data-label="Balance" class="num">$6,084.70</td>
+      <td data-label="Actions"><span class="row-actions"><button class="btn btn--icon" type="button" data-action="edit-expense" data-id="mx0sw4ts-knwj8l" aria-label="Edit Garden Centre"><svg class="icon " aria-hidden="true"><use href="#i-edit"></use></svg></button><button class="btn btn--icon" type="button" data-action="delete-expense" data-id="mx0sw4ts-knwj8l" aria-label="Delete Garden Centre"><svg class="icon " aria-hidden="true"><use href="#i-trash"></use></svg></button></span></td>
+    </tr><tr data-id="mx0sw4ts-nrxby7" class="">
+      <td data-label="Date">Nov 20</td>
+      <td data-label="Merchant"><span class="cell-merchant"><span class="dot" style="--dot:#8a6c36"></span><span><strong>Marta Café</strong><small>Weekend</small></span></span></td>
+      <td data-label="Envelope"><span class="tag">Coffee</span></td>
+      <td data-label="Amount" class="num ">−$11.92</td>
+      <td data-label="Balance" class="num">$6,072.78</td>
+      <td data-label="Actions"><span class="row-actions"><button class="btn btn--icon" type="button" data-action="edit-expense" data-id="mx0sw4ts-nrxby7" aria-label="Edit Marta Café"><svg class="icon " aria-hidden="true"><use href="#i-edit"></use></svg></button><button class="btn btn--icon" type="button" data-action="delete-expense" data-id="mx0sw4ts-nrxby7" aria-label="Delete Marta Café"><svg class="icon " aria-hidden="true"><use href="#i-trash"></use></svg></button></span></td>
+    </tr><tr data-id="mx0sw4tr-jtrnf8" class="">
+      <td data-label="Date">Nov 19</td>
+      <td data-label="Merchant"><span class="cell-merchant"><span class="dot" style="--dot:#b26a3c"></span><span><strong>Corner Bistro</strong></span></span></td>
+      <td data-label="Envelope"><span class="tag">Dining</span></td>
+      <td data-label="Amount" class="num ">−$61.14</td>
+      <td data-label="Balance" class="num">$6,313.75</td>
+      <td data-label="Actions"><span class="row-actions"><button class="btn btn--icon" type="button" data-action="edit-expense" data-id="mx0sw4tr-jtrnf8" aria-label="Edit Corner Bistro"><svg class="icon " aria-hidden="true"><use href="#i-edit"></use></svg></button><button class="btn btn--icon" type="button" data-action="delete-expense" data-id="mx0sw4tr-jtrnf8" aria-label="Delete Corner Bistro"><svg class="icon " aria-hidden="true"><use href="#i-trash"></use></svg></button></span></td>
+    </tr><tr data-id="mx0sw4ts-th5jcj" class="">
+      <td data-label="Date">Nov 19</td>
+      <td data-label="Merchant"><span class="cell-merchant"><span class="dot" style="--dot:#6b7a31"></span><span><strong>Charity Donation</strong></span></span></td>
+      <td data-label="Envelope"><span class="tag">Other</span></td>
+      <td data-label="Amount" class="num ">−$37.75</td>
+      <td data-label="Balance" class="num">$6,276.00</td>
+      <td data-label="Actions"><span class="row-actions"><button class="btn btn--icon" type="button" data-action="edit-expense" data-id="mx0sw4ts-th5jcj" aria-label="Edit Charity Donation"><svg class="icon " aria-hidden="true"><use href="#i-edit"></use></svg></button><button class="btn btn--icon" type="button" data-action="delete-expense" data-id="mx0sw4ts-th5jcj" aria-label="Delete Charity Donation"><svg class="icon " aria-hidden="true"><use href="#i-trash"></use></svg></button></span></td>
+    </tr><tr data-id="mx0sw4ts-zdsmu3" class="">
+      <td data-label="Date">Nov 19</td>
+      <td data-label="Merchant"><span class="cell-merchant"><span class="dot" style="--dot:#9c553d"></span><span><strong>Pharmacy Plus</strong><small>Weekend</small></span></span></td>
+      <td data-label="Envelope"><span class="tag">Health</span></td>
+      <td data-label="Amount" class="num ">−$19.99</td>
+      <td data-label="Balance" class="num">$6,256.01</td>
+      <td data-label="Actions"><span class="row-actions"><button class="btn btn--icon" type="button" data-action="edit-expense" data-id="mx0sw4ts-zdsmu3" aria-label="Edit Pharmacy Plus"><svg class="icon " aria-hidden="true"><use href="#i-edit"></use></svg></button><button class="btn btn--icon" type="button" data-action="delete-expense" data-id="mx0sw4ts-zdsmu3" aria-label="Delete Pharmacy Plus"><svg class="icon " aria-hidden="true"><use href="#i-trash"></use></svg></button></span></td>
+    </tr><tr data-id="mx0sw4tr-c4vphk" class="">
+      <td data-label="Date">Nov 18</td>
+      <td data-label="Merchant"><span class="cell-merchant"><span class="dot" style="--dot:#0e7c86"></span><span><strong>Rivera Foods</strong></span></span></td>
+      <td data-label="Envelope"><span class="tag">Groceries</span></td>
+      <td data-label="Amount" class="num ">−$61.44</td>
+      <td data-label="Balance" class="num">$6,452.27</td>
+      <td data-label="Actions"><span class="row-actions"><button class="btn btn--icon" type="button" data-action="edit-expense" data-id="mx0sw4tr-c4vphk" aria-label="Edit Rivera Foods"><svg class="icon " aria-hidden="true"><use href="#i-edit"></use></svg></button><button class="btn btn--icon" type="button" data-action="delete-expense" data-id="mx0sw4tr-c4vphk" aria-label="Delete Rivera Foods"><svg class="icon " aria-hidden="true"><use href="#i-trash"></use></svg></button></span></td>
+    </tr><tr data-id="mx0sw4tr-kv3ygg" class="">
+      <td data-label="Date">Nov 18</td>
+      <td data-label="Merchant"><span class="cell-merchant"><span class="dot" style="--dot:#8a6c36"></span><span><strong>Station Coffee</strong></span></span></td>
+      <td data-label="Envelope"><span class="tag">Coffee</span></td>
+      <td data-label="Amount" class="num ">−$12.73</td>
+      <td data-label="Balance" class="num">$6,439.54</td>
+      <td data-label="Actions"><span class="row-actions"><button class="btn btn--icon" type="button" data-action="edit-expense" data-id="mx0sw4tr-kv3ygg" aria-label="Edit Station Coffee"><svg class="icon " aria-hidden="true"><use href="#i-edit"></use></svg></button><button class="btn btn--icon" type="button" data-action="delete-expense" data-id="mx0sw4tr-kv3ygg" aria-label="Delete Station Coffee"><svg class="icon " aria-hidden="true"><use href="#i-trash"></use></svg></button></span></td>
+    </tr></tbody>
+            </table>
+          </div>
+          <div class="empty-state" id="tx-empty" hidden=""><svg class="icon"><use href="#i-receipt"></use></svg><h2>No transactions here</h2><p>Adjust the filters or add a new expense.</p><button class="btn btn--primary" type="button" data-action="new-expense"><svg class="icon"><use href="#i-plus"></use></svg><span>Add expense</span></button></div>
+          <button class="btn btn--secondary load-more" type="button" id="tx-more">Show more transactions</button>
+        </section>
+
+        <section class="view" id="view-envelopes" data-view-panel="envelopes" aria-labelledby="envelopes-title" hidden="">
+          <div class="page-head"><div><h1 id="envelopes-title">Envelopes</h1><p class="page-head__sub" id="envelopes-subtitle">November 2026 · $3,592 of $4,300 planned across 10 envelopes.</p></div><button class="btn btn--secondary" type="button" data-action="edit-budgets"><svg class="icon"><use href="#i-edit"></use></svg><span>Edit budgets</span></button></div>
+          <div class="envelope-grid" id="envelope-grid"><article class="envelope-card ">
+        <div class="envelope-card__top"><span class="envelope-card__title"><span class="dot" style="--dot:#0e7c86"></span>Groceries</span><span class="status ">On plan</span></div>
+        <div><p class="envelope-card__amount">$611</p><p class="envelope-card__sub">of $750 planned</p></div>
+        <div class="envelope-card__bar"><span style="width:81.5%;background:#0e7c86"></span></div>
+        <div class="envelope-card__meta"><span>$139 left</span><span>82% used</span></div>
+        <div class="envelope-card__actions"><button class="btn btn--secondary" type="button" data-action="envelope-records" data-id="groceries">View records</button><button class="btn btn--secondary" type="button" data-action="expense-in-envelope" data-id="groceries">Add expense</button></div>
+      </article><article class="envelope-card ">
+        <div class="envelope-card__top"><span class="envelope-card__title"><span class="dot" style="--dot:#b26a3c"></span>Dining</span><span class="status ">On plan</span></div>
+        <div><p class="envelope-card__amount">$346</p><p class="envelope-card__sub">of $420 planned</p></div>
+        <div class="envelope-card__bar"><span style="width:82.3%;background:#b26a3c"></span></div>
+        <div class="envelope-card__meta"><span>$74 left</span><span>82% used</span></div>
+        <div class="envelope-card__actions"><button class="btn btn--secondary" type="button" data-action="envelope-records" data-id="dining">View records</button><button class="btn btn--secondary" type="button" data-action="expense-in-envelope" data-id="dining">Add expense</button></div>
+      </article><article class="envelope-card ">
+        <div class="envelope-card__top"><span class="envelope-card__title"><span class="dot" style="--dot:#8a6c36"></span>Coffee</span><span class="status ">On plan</span></div>
+        <div><p class="envelope-card__amount">$119</p><p class="envelope-card__sub">of $150 planned</p></div>
+        <div class="envelope-card__bar"><span style="width:79.0%;background:#8a6c36"></span></div>
+        <div class="envelope-card__meta"><span>$31 left</span><span>79% used</span></div>
+        <div class="envelope-card__actions"><button class="btn btn--secondary" type="button" data-action="envelope-records" data-id="coffee">View records</button><button class="btn btn--secondary" type="button" data-action="expense-in-envelope" data-id="coffee">Add expense</button></div>
+      </article><article class="envelope-card ">
+        <div class="envelope-card__top"><span class="envelope-card__title"><span class="dot" style="--dot:#2e6f9e"></span>Shopping</span><span class="status ">On plan</span></div>
+        <div><p class="envelope-card__amount">$269</p><p class="envelope-card__sub">of $380 planned</p></div>
+        <div class="envelope-card__bar"><span style="width:70.7%;background:#2e6f9e"></span></div>
+        <div class="envelope-card__meta"><span>$111 left</span><span>71% used</span></div>
+        <div class="envelope-card__actions"><button class="btn btn--secondary" type="button" data-action="envelope-records" data-id="shopping">View records</button><button class="btn btn--secondary" type="button" data-action="expense-in-envelope" data-id="shopping">Add expense</button></div>
+      </article><article class="envelope-card ">
+        <div class="envelope-card__top"><span class="envelope-card__title"><span class="dot" style="--dot:#4f7a4a"></span>Transport</span><span class="status ">On plan</span></div>
+        <div><p class="envelope-card__amount">$132</p><p class="envelope-card__sub">of $200 planned</p></div>
+        <div class="envelope-card__bar"><span style="width:65.8%;background:#4f7a4a"></span></div>
+        <div class="envelope-card__meta"><span>$68 left</span><span>66% used</span></div>
+        <div class="envelope-card__actions"><button class="btn btn--secondary" type="button" data-action="envelope-records" data-id="transport">View records</button><button class="btn btn--secondary" type="button" data-action="expense-in-envelope" data-id="transport">Add expense</button></div>
+      </article><article class="envelope-card ">
+        <div class="envelope-card__top"><span class="envelope-card__title"><span class="dot" style="--dot:#795b62"></span>Home</span><span class="status ">On plan</span></div>
+        <div><p class="envelope-card__amount">$1,648</p><p class="envelope-card__sub">of $1,720 planned</p></div>
+        <div class="envelope-card__bar"><span style="width:95.8%;background:#795b62"></span></div>
+        <div class="envelope-card__meta"><span>$72 left</span><span>96% used</span></div>
+        <div class="envelope-card__actions"><button class="btn btn--secondary" type="button" data-action="envelope-records" data-id="home">View records</button><button class="btn btn--secondary" type="button" data-action="expense-in-envelope" data-id="home">Add expense</button></div>
+      </article><article class="envelope-card ">
+        <div class="envelope-card__top"><span class="envelope-card__title"><span class="dot" style="--dot:#3a6d72"></span>Subscriptions</span><span class="status ">On plan</span></div>
+        <div><p class="envelope-card__amount">$175</p><p class="envelope-card__sub">of $220 planned</p></div>
+        <div class="envelope-card__bar"><span style="width:79.7%;background:#3a6d72"></span></div>
+        <div class="envelope-card__meta"><span>$45 left</span><span>80% used</span></div>
+        <div class="envelope-card__actions"><button class="btn btn--secondary" type="button" data-action="envelope-records" data-id="subscriptions">View records</button><button class="btn btn--secondary" type="button" data-action="expense-in-envelope" data-id="subscriptions">Add expense</button></div>
+      </article><article class="envelope-card ">
+        <div class="envelope-card__top"><span class="envelope-card__title"><span class="dot" style="--dot:#9c553d"></span>Health</span><span class="status ">On plan</span></div>
+        <div><p class="envelope-card__amount">$126</p><p class="envelope-card__sub">of $180 planned</p></div>
+        <div class="envelope-card__bar"><span style="width:69.9%;background:#9c553d"></span></div>
+        <div class="envelope-card__meta"><span>$54 left</span><span>70% used</span></div>
+        <div class="envelope-card__actions"><button class="btn btn--secondary" type="button" data-action="envelope-records" data-id="health">View records</button><button class="btn btn--secondary" type="button" data-action="expense-in-envelope" data-id="health">Add expense</button></div>
+      </article><article class="envelope-card ">
+        <div class="envelope-card__top"><span class="envelope-card__title"><span class="dot" style="--dot:#466b5d"></span>Entertainment</span><span class="status ">On plan</span></div>
+        <div><p class="envelope-card__amount">$106</p><p class="envelope-card__sub">of $170 planned</p></div>
+        <div class="envelope-card__bar"><span style="width:62.2%;background:#466b5d"></span></div>
+        <div class="envelope-card__meta"><span>$64 left</span><span>62% used</span></div>
+        <div class="envelope-card__actions"><button class="btn btn--secondary" type="button" data-action="envelope-records" data-id="entertainment">View records</button><button class="btn btn--secondary" type="button" data-action="expense-in-envelope" data-id="entertainment">Add expense</button></div>
+      </article><article class="envelope-card ">
+        <div class="envelope-card__top"><span class="envelope-card__title"><span class="dot" style="--dot:#6b7a31"></span>Other</span><span class="status ">On plan</span></div>
+        <div><p class="envelope-card__amount">$61</p><p class="envelope-card__sub">of $110 planned</p></div>
+        <div class="envelope-card__bar"><span style="width:55.2%;background:#6b7a31"></span></div>
+        <div class="envelope-card__meta"><span>$49 left</span><span>55% used</span></div>
+        <div class="envelope-card__actions"><button class="btn btn--secondary" type="button" data-action="envelope-records" data-id="other">View records</button><button class="btn btn--secondary" type="button" data-action="expense-in-envelope" data-id="other">Add expense</button></div>
+      </article></div>
+        </section>
+
+        <section class="view" id="view-recurring" data-view-panel="recurring" aria-labelledby="recurring-title" hidden="">
+          <div class="page-head"><div><h1 id="recurring-title">Recurring</h1><p class="page-head__sub">Fixed costs are removed from the safe-to-spend figure before today's allowance is calculated.</p></div><div class="btn-row"><button class="btn btn--secondary" type="button" data-action="new-recurring"><svg class="icon"><use href="#i-plus"></use></svg><span>Add recurring item</span></button><button class="btn btn--secondary" type="button" data-action="post-due"><svg class="icon"><use href="#i-check"></use></svg><span>Post due items</span></button></div></div>
+          <div class="recurring-list" id="recurring-list"><article class="recurring-item ">
+      <div><p class="recurring-item__title"><span class="dot" style="--dot:#795b62"></span>Rent</p><p class="recurring-item__meta">Home · day 2 · next Dec 2</p></div>
+      <p class="recurring-item__amount">$1,450.00</p>
+      <div class="recurring-item__actions">
+        <button class="btn btn--secondary" type="button" data-action="log-recurring" data-id="mx0sw4ts-vf6fx6">Log now</button>
+        <button class="btn btn--secondary" type="button" data-action="toggle-recurring" data-id="mx0sw4ts-vf6fx6">Pause</button>
+        <button class="btn btn--icon" type="button" data-action="edit-recurring" data-id="mx0sw4ts-vf6fx6" aria-label="Edit Rent"><svg class="icon " aria-hidden="true"><use href="#i-edit"></use></svg></button>
+      </div>
+    </article><article class="recurring-item ">
+      <div><p class="recurring-item__title"><span class="dot" style="--dot:#4f7a4a"></span>Transit Pass</p><p class="recurring-item__meta">Transport · day 6 · next Dec 6</p></div>
+      <p class="recurring-item__amount">$78.00</p>
+      <div class="recurring-item__actions">
+        <button class="btn btn--secondary" type="button" data-action="log-recurring" data-id="mx0sw4ts-0h5n61">Log now</button>
+        <button class="btn btn--secondary" type="button" data-action="toggle-recurring" data-id="mx0sw4ts-0h5n61">Pause</button>
+        <button class="btn btn--icon" type="button" data-action="edit-recurring" data-id="mx0sw4ts-0h5n61" aria-label="Edit Transit Pass"><svg class="icon " aria-hidden="true"><use href="#i-edit"></use></svg></button>
+      </div>
+    </article><article class="recurring-item ">
+      <div><p class="recurring-item__title"><span class="dot" style="--dot:#3a6d72"></span>Internet</p><p class="recurring-item__meta">Subscriptions · day 12 · next Dec 12</p></div>
+      <p class="recurring-item__amount">$65.00</p>
+      <div class="recurring-item__actions">
+        <button class="btn btn--secondary" type="button" data-action="log-recurring" data-id="mx0sw4tt-xf5wcs">Log now</button>
+        <button class="btn btn--secondary" type="button" data-action="toggle-recurring" data-id="mx0sw4tt-xf5wcs">Pause</button>
+        <button class="btn btn--icon" type="button" data-action="edit-recurring" data-id="mx0sw4tt-xf5wcs" aria-label="Edit Internet"><svg class="icon " aria-hidden="true"><use href="#i-edit"></use></svg></button>
+      </div>
+    </article><article class="recurring-item ">
+      <div><p class="recurring-item__title"><span class="dot" style="--dot:#3a6d72"></span>Mobile Plan</p><p class="recurring-item__meta">Subscriptions · day 18 · next Dec 18</p></div>
+      <p class="recurring-item__amount">$45.00</p>
+      <div class="recurring-item__actions">
+        <button class="btn btn--secondary" type="button" data-action="log-recurring" data-id="mx0sw4tt-ddp3zx">Log now</button>
+        <button class="btn btn--secondary" type="button" data-action="toggle-recurring" data-id="mx0sw4tt-ddp3zx">Pause</button>
+        <button class="btn btn--icon" type="button" data-action="edit-recurring" data-id="mx0sw4tt-ddp3zx" aria-label="Edit Mobile Plan"><svg class="icon " aria-hidden="true"><use href="#i-edit"></use></svg></button>
+      </div>
+    </article><article class="recurring-item ">
+      <div><p class="recurring-item__title"><span class="dot" style="--dot:#3a6d72"></span>Music Subscription</p><p class="recurring-item__meta">Subscriptions · day 24 · next Dec 24</p></div>
+      <p class="recurring-item__amount">$11.00</p>
+      <div class="recurring-item__actions">
+        <button class="btn btn--secondary" type="button" data-action="log-recurring" data-id="mx0sw4tt-5wybl1">Log now</button>
+        <button class="btn btn--secondary" type="button" data-action="toggle-recurring" data-id="mx0sw4tt-5wybl1">Pause</button>
+        <button class="btn btn--icon" type="button" data-action="edit-recurring" data-id="mx0sw4tt-5wybl1" aria-label="Edit Music Subscription"><svg class="icon " aria-hidden="true"><use href="#i-edit"></use></svg></button>
+      </div>
+    </article></div>
+        </section>
+
+        <section class="view" id="view-reports" data-view-panel="reports" aria-labelledby="reports-title" hidden="">
+          <div class="page-head"><div><h1 id="reports-title">Reports</h1><p class="page-head__sub" id="reports-subtitle">November 2026 compared with the five months before it.</p></div><button class="btn btn--secondary" type="button" data-action="export"><svg class="icon"><use href="#i-download"></use></svg><span>Export CSV</span></button></div>
+          <div class="report-grid">
+            <article class="panel panel--wide"><h2>Six-month spending</h2><div class="chart chart--trend" id="trend-chart"><svg viewBox="0 0 720 210" role="img" aria-label="Monthly spending for the last six months"><line x1="0" y1="170" x2="720" y2="170" stroke="var(--line)"></line><line x1="0" y1="100" x2="720" y2="100" stroke="var(--line)"></line><line x1="0" y1="30" x2="720" y2="30" stroke="var(--line)"></line><rect x="39.42857142857143" y="30" width="74" height="140" rx="3" fill="var(--series-2)" opacity=".62"><title>June 2026: $3,852.91</title></rect><text x="76.42857142857143" y="188" text-anchor="middle" fill="var(--muted)" font-size="12" font-family="var(--font-sans)">Jun</text><text x="76.42857142857143" y="23" text-anchor="middle" fill="var(--ink)" font-size="11" font-family="var(--font-mono)">$3,853</text><rect x="152.85714285714286" y="43.389152614517315" width="74" height="126.61084738548269" rx="3" fill="var(--series-2)" opacity=".62"><title>July 2026: $3,484.43</title></rect><text x="189.85714285714286" y="188" text-anchor="middle" fill="var(--muted)" font-size="12" font-family="var(--font-sans)">Jul</text><text x="189.85714285714286" y="36.389152614517315" text-anchor="middle" fill="var(--ink)" font-size="11" font-family="var(--font-mono)">$3,484</text><rect x="266.2857142857143" y="38.576426648948456" width="74" height="131.42357335105154" rx="3" fill="var(--series-2)" opacity=".62"><title>August 2026: $3,616.88</title></rect><text x="303.2857142857143" y="188" text-anchor="middle" fill="var(--muted)" font-size="12" font-family="var(--font-sans)">Aug</text><text x="303.2857142857143" y="31.576426648948456" text-anchor="middle" fill="var(--ink)" font-size="11" font-family="var(--font-mono)">$3,617</text><rect x="379.7142857142857" y="41.0516466774464" width="74" height="128.9483533225536" rx="3" fill="var(--series-2)" opacity=".62"><title>September 2026: $3,548.76</title></rect><text x="416.7142857142857" y="188" text-anchor="middle" fill="var(--muted)" font-size="12" font-family="var(--font-sans)">Sep</text><text x="416.7142857142857" y="34.0516466774464" text-anchor="middle" fill="var(--ink)" font-size="11" font-family="var(--font-mono)">$3,549</text><rect x="493.14285714285717" y="42.02581944556185" width="74" height="127.97418055443815" rx="3" fill="var(--series-2)" opacity=".62"><title>October 2026: $3,521.95</title></rect><text x="530.1428571428571" y="188" text-anchor="middle" fill="var(--muted)" font-size="12" font-family="var(--font-sans)">Oct</text><text x="530.1428571428571" y="35.02581944556185" text-anchor="middle" fill="var(--ink)" font-size="11" font-family="var(--font-mono)">$3,522</text><rect x="606.5714285714286" y="39.4920981803364" width="74" height="130.5079018196636" rx="3" fill="var(--accent)" opacity="1"><title>November 2026: $3,591.68</title></rect><text x="643.5714285714286" y="188" text-anchor="middle" fill="var(--muted)" font-size="12" font-family="var(--font-sans)">Nov</text><text x="643.5714285714286" y="32.4920981803364" text-anchor="middle" fill="var(--ink)" font-size="11" font-family="var(--font-mono)">$3,592</text></svg></div></article>
+            <article class="panel"><h2>Where the money went</h2><div id="report-categories" class="report-categories"><div class="report-row"><span>Home</span><span class="report-row__bar"><span style="width:100.0%;background:#795b62"></span></span><span class="report-row__value">$1,648</span></div><div class="report-row"><span>Groceries</span><span class="report-row__bar"><span style="width:37.1%;background:#0e7c86"></span></span><span class="report-row__value">$611</span></div><div class="report-row"><span>Dining</span><span class="report-row__bar"><span style="width:21.0%;background:#b26a3c"></span></span><span class="report-row__value">$346</span></div><div class="report-row"><span>Shopping</span><span class="report-row__bar"><span style="width:16.3%;background:#2e6f9e"></span></span><span class="report-row__value">$269</span></div><div class="report-row"><span>Subscriptions</span><span class="report-row__bar"><span style="width:10.6%;background:#3a6d72"></span></span><span class="report-row__value">$175</span></div><div class="report-row"><span>Transport</span><span class="report-row__bar"><span style="width:8.0%;background:#4f7a4a"></span></span><span class="report-row__value">$132</span></div><div class="report-row"><span>Health</span><span class="report-row__bar"><span style="width:7.6%;background:#9c553d"></span></span><span class="report-row__value">$126</span></div><div class="report-row"><span>Coffee</span><span class="report-row__bar"><span style="width:7.2%;background:#8a6c36"></span></span><span class="report-row__value">$119</span></div><div class="report-row"><span>Entertainment</span><span class="report-row__bar"><span style="width:6.4%;background:#466b5d"></span></span><span class="report-row__value">$106</span></div><div class="report-row"><span>Other</span><span class="report-row__bar"><span style="width:3.7%;background:#6b7a31"></span></span><span class="report-row__value">$61</span></div></div></article>
+            <article class="panel"><h2>Largest merchants</h2><div id="report-merchants" class="report-merchants"><div class="report-row"><span>Rent</span><span class="report-row__bar"><span style="width:100.0%;background:var(--accent)"></span></span><span class="report-row__value">$1,450</span></div><div class="report-row"><span>Corner Market</span><span class="report-row__bar"><span style="width:18.0%;background:var(--accent)"></span></span><span class="report-row__value">$261</span></div><div class="report-row"><span>Rivera Foods</span><span class="report-row__bar"><span style="width:14.2%;background:var(--accent)"></span></span><span class="report-row__value">$205</span></div><div class="report-row"><span>City Outfitters</span><span class="report-row__bar"><span style="width:13.8%;background:var(--accent)"></span></span><span class="report-row__value">$200</span></div><div class="report-row"><span>Lunch Counter</span><span class="report-row__bar"><span style="width:11.0%;background:var(--accent)"></span></span><span class="report-row__value">$160</span></div><div class="report-row"><span>Juniper Kitchen</span><span class="report-row__bar"><span style="width:6.3%;background:var(--accent)"></span></span><span class="report-row__value">$92</span></div></div></article>
+            <article class="panel panel--wide"><h2>What changed this month</h2><div id="report-notes" class="report-notes"><p>Spending is <strong>up 2.0%</strong> against Oct.</p><p><strong>Home</strong> is the largest envelope at $1,648.02, 96% of its plan.</p><p>Every envelope with a budget is still within its monthly limit.</p><p>Recurring items due later this month hold <strong>$0.00</strong> out of the allowance.</p></div></article>
+          </div>
+        </section>
+
+        <section class="view" id="view-settings" data-view-panel="settings" aria-labelledby="settings-title" hidden="">
+          <div class="page-head"><div><h1 id="settings-title">Settings</h1><p class="page-head__sub">Appearance, shortcuts and local data for this browser.</p></div></div>
+          <div class="settings-grid">
+            <article class="panel"><h2>Appearance</h2><p class="panel__intro">Choose between a paper-light grade and a true-black grade for AMOLED screens.</p><div class="theme-options" role="radiogroup" aria-label="Theme">
+              <button class="theme-option" type="button" role="radio" aria-checked="true" data-theme-choice="light"><span class="theme-option__swatch theme-option__swatch--light" aria-hidden="true"></span><span><strong>Light</strong><small>Warm paper, ink and teal</small></span><svg class="icon theme-option__check"><use href="#i-check"></use></svg></button>
+              <button class="theme-option" type="button" role="radio" aria-checked="false" data-theme-choice="amoled"><span class="theme-option__swatch theme-option__swatch--amoled" aria-hidden="true"></span><span><strong>AMOLED Black</strong><small>True black, chalk and bright teal</small></span><svg class="icon theme-option__check"><use href="#i-check"></use></svg></button>
+            </div></article>
+            <article class="panel"><h2>Local data</h2><p class="panel__intro">Records stay in this browser. Nothing is sent anywhere.</p><div class="button-row">
+              <button class="btn btn--secondary" type="button" data-action="export"><svg class="icon"><use href="#i-download"></use></svg><span>Export CSV</span></button>
+              <button class="btn btn--secondary" type="button" data-action="import"><svg class="icon"><use href="#i-upload"></use></svg><span>Import CSV</span></button>
+              <button class="btn btn--secondary" type="button" data-action="backup"><svg class="icon"><use href="#i-download"></use></svg><span>Download JSON backup</span></button>
+              <button class="btn btn--secondary" type="button" data-action="reset"><svg class="icon"><use href="#i-repeat"></use></svg><span>Reset demo data</span></button>
+              <button class="btn btn--danger" type="button" data-action="clear"><svg class="icon"><use href="#i-trash"></use></svg><span>Clear all records</span></button>
+            </div><input type="file" id="import-file" accept=".csv,text/csv" hidden=""></article>
+            <article class="panel"><h2>Keyboard shortcuts</h2><div class="shortcut-grid" id="shortcut-list" data-done="1"><div><span>Add expense</span><kbd>N</kbd></div><div><span>Search records</span><kbd>/</kbd></div><div><span>Switch view</span><kbd>1–6</kbd></div><div><span>Previous or next month</span><kbd>[ / ]</kbd></div><div><span>Toggle theme</span><kbd>T</kbd></div><div><span>Show shortcuts</span><kbd>?</kbd></div><div><span>Close overlay</span><kbd>Esc</kbd></div></div></article>
+            <article class="panel"><h2>About this build</h2><p class="panel__intro">All records shown on first open are synthetic demonstration data, not real accounts or spending. Amounts are in USD. The app has no sign-in, bank connection, sync or network calls.</p><p class="panel__intro">Delete the demo records in Local data to start with an empty ledger.</p></article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <nav class="actionbar" aria-label="Primary action"><button class="btn btn--primary" type="button" data-action="new-expense"><svg class="icon"><use href="#i-plus"></use></svg><span>Add expense</span></button></nav>
+
+  <dialog class="dialog" id="expense-dialog" aria-labelledby="expense-dialog-title">
+    <form id="expense-form" novalidate="">
+      <div class="dialog__head"><h2 id="expense-dialog-title">Add expense</h2><button class="btn btn--icon" type="button" data-action="close-dialog" aria-label="Close dialog"><svg class="icon"><use href="#i-close"></use></svg></button></div>
+      <div class="segment" role="radiogroup" aria-label="Transaction type"><label><input type="radio" name="type" value="expense" checked=""><span>Expense</span></label><label><input type="radio" name="type" value="income"><span>Income</span></label></div>
+      <div class="form-grid">
+        <label class="field"><span class="field__label">Merchant or source</span><input name="merchant" type="text" maxlength="80" autocomplete="off" required=""><span class="field__error" data-error="merchant"></span></label>
+        <label class="field"><span class="field__label">Amount</span><span class="field__control"><span class="field__prefix">$</span><input name="amount" type="number" min="0.01" step="0.01" inputmode="decimal" required=""></span><span class="field__error" data-error="amount"></span></label>
+        <label class="field"><span class="field__label">Date</span><input name="date" type="date" required=""><span class="field__error" data-error="date"></span></label>
+        <label class="field"><span class="field__label">Envelope</span><select name="category" required="" data-signature="&lt;option value=&quot;groceries&quot;&gt;Groceries&lt;/option&gt;&lt;option value=&quot;dining&quot;&gt;Dining&lt;/option&gt;&lt;option value=&quot;coffee&quot;&gt;Coffee&lt;/option&gt;&lt;option value=&quot;shopping&quot;&gt;Shopping&lt;/option&gt;&lt;option value=&quot;transport&quot;&gt;Transport&lt;/option&gt;&lt;option value=&quot;home&quot;&gt;Home&lt;/option&gt;&lt;option value=&quot;subscriptions&quot;&gt;Subscriptions&lt;/option&gt;&lt;option value=&quot;health&quot;&gt;Health&lt;/option&gt;&lt;option value=&quot;entertainment&quot;&gt;Entertainment&lt;/option&gt;&lt;option value=&quot;other&quot;&gt;Other&lt;/option&gt;"><option value="">Choose an envelope</option><option value="groceries">Groceries</option><option value="dining">Dining</option><option value="coffee">Coffee</option><option value="shopping">Shopping</option><option value="transport">Transport</option><option value="home">Home</option><option value="subscriptions">Subscriptions</option><option value="health">Health</option><option value="entertainment">Entertainment</option><option value="other">Other</option></select><span class="field__error" data-error="category"></span></label>
+        <label class="field field--full"><span class="field__label">Note (optional)</span><textarea name="note" rows="2" maxlength="160"></textarea></label>
+      </div>
+      <p class="form__status" data-form-status="" role="status"></p>
+      <div class="dialog__foot"><button class="btn btn--danger-text" type="button" id="delete-expense" hidden="">Delete expense</button><span class="dialog__spacer"></span><button class="btn btn--secondary" type="button" data-action="close-dialog">Cancel</button><button class="btn btn--primary" type="submit" id="expense-submit"><svg class="icon"><use href="#i-plus"></use></svg><span>Add expense</span></button></div>
+    </form>
+  </dialog>
+
+  <dialog class="dialog" id="budget-dialog" aria-labelledby="budget-dialog-title">
+    <form id="budget-form" novalidate="">
+      <div class="dialog__head"><h2 id="budget-dialog-title">Edit budgets</h2><button class="btn btn--icon" type="button" data-action="close-dialog" aria-label="Close dialog"><svg class="icon"><use href="#i-close"></use></svg></button></div>
+      <p class="dialog__lead">Set the monthly amount for each envelope. The safe-to-spend figure recalculates as soon as you save.</p>
+      <div class="budget-rows" id="budget-rows"></div>
+      <fieldset class="new-envelope"><legend>Add an envelope</legend><div class="form-grid">
+        <label class="field"><span class="field__label">Name</span><input name="new-name" type="text" maxlength="28" autocomplete="off"></label>
+        <label class="field"><span class="field__label">Monthly amount</span><input name="new-budget" type="number" min="1" step="1" inputmode="numeric"></label>
+      </div></fieldset>
+      <p class="form__status" data-form-status="" role="status"></p>
+      <div class="dialog__foot"><span class="dialog__spacer"></span><button class="btn btn--secondary" type="button" data-action="close-dialog">Cancel</button><button class="btn btn--primary" type="submit"><svg class="icon"><use href="#i-check"></use></svg><span>Save budgets</span></button></div>
+    </form>
+  </dialog>
+
+  <dialog class="dialog" id="recurring-dialog" aria-labelledby="recurring-dialog-title">
+    <form id="recurring-form" novalidate="">
+      <div class="dialog__head"><h2 id="recurring-dialog-title">Add recurring item</h2><button class="btn btn--icon" type="button" data-action="close-dialog" aria-label="Close dialog"><svg class="icon"><use href="#i-close"></use></svg></button></div>
+      <div class="form-grid">
+        <label class="field field--full"><span class="field__label">Merchant or source</span><input name="merchant" type="text" maxlength="80" autocomplete="off" required=""><span class="field__error" data-error="merchant"></span></label>
+        <label class="field"><span class="field__label">Amount</span><span class="field__control"><span class="field__prefix">$</span><input name="amount" type="number" min="0.01" step="0.01" inputmode="decimal" required=""></span><span class="field__error" data-error="amount"></span></label>
+        <label class="field"><span class="field__label">Day of month</span><input name="day" type="number" min="1" max="28" inputmode="numeric" required=""><span class="field__error" data-error="day"></span></label>
+        <label class="field field--full"><span class="field__label">Envelope</span><select name="category" required="" data-signature="&lt;option value=&quot;groceries&quot;&gt;Groceries&lt;/option&gt;&lt;option value=&quot;dining&quot;&gt;Dining&lt;/option&gt;&lt;option value=&quot;coffee&quot;&gt;Coffee&lt;/option&gt;&lt;option value=&quot;shopping&quot;&gt;Shopping&lt;/option&gt;&lt;option value=&quot;transport&quot;&gt;Transport&lt;/option&gt;&lt;option value=&quot;home&quot;&gt;Home&lt;/option&gt;&lt;option value=&quot;subscriptions&quot;&gt;Subscriptions&lt;/option&gt;&lt;option value=&quot;health&quot;&gt;Health&lt;/option&gt;&lt;option value=&quot;entertainment&quot;&gt;Entertainment&lt;/option&gt;&lt;option value=&quot;other&quot;&gt;Other&lt;/option&gt;"><option value="">Choose an envelope</option><option value="groceries">Groceries</option><option value="dining">Dining</option><option value="coffee">Coffee</option><option value="shopping">Shopping</option><option value="transport">Transport</option><option value="home">Home</option><option value="subscriptions">Subscriptions</option><option value="health">Health</option><option value="entertainment">Entertainment</option><option value="other">Other</option></select><span class="field__error" data-error="category"></span></label>
+        <label class="field field--full"><span class="field__label">Status</span><select name="status"><option value="active">Active</option><option value="paused">Paused</option></select></label>
+      </div>
+      <p class="form__status" data-form-status="" role="status"></p>
+      <div class="dialog__foot"><button class="btn btn--danger-text" type="button" id="delete-recurring" hidden="">Delete item</button><span class="dialog__spacer"></span><button class="btn btn--secondary" type="button" data-action="close-dialog">Cancel</button><button class="btn btn--primary" type="submit" id="recurring-submit"><svg class="icon"><use href="#i-plus"></use></svg><span>Add recurring item</span></button></div>
+    </form>
+  </dialog>
+
+  <dialog class="dialog dialog--small" id="confirm-dialog" aria-labelledby="confirm-title">
+    <div class="dialog__head"><h2 id="confirm-title">Confirm</h2><button class="btn btn--icon" type="button" data-action="close-dialog" aria-label="Close dialog"><svg class="icon"><use href="#i-close"></use></svg></button></div>
+    <p class="dialog__lead" id="confirm-message"></p>
+    <div class="dialog__foot"><span class="dialog__spacer"></span><button class="btn btn--secondary" type="button" data-action="close-dialog">Cancel</button><button class="btn btn--danger" type="button" id="confirm-accept">Confirm</button></div>
+  </dialog>
+
+  <dialog class="dialog dialog--small" id="shortcuts-dialog" aria-labelledby="shortcuts-title">
+    <div class="dialog__head"><h2 id="shortcuts-title">Keyboard shortcuts</h2><button class="btn btn--icon" type="button" data-action="close-dialog" aria-label="Close dialog"><svg class="icon"><use href="#i-close"></use></svg></button></div>
+    <div class="shortcut-grid" id="dialog-shortcuts"><div><span>Add expense</span><kbd>N</kbd></div><div><span>Search records</span><kbd>/</kbd></div><div><span>Switch view</span><kbd>1–6</kbd></div><div><span>Previous or next month</span><kbd>[ / ]</kbd></div><div><span>Toggle theme</span><kbd>T</kbd></div><div><span>Show shortcuts</span><kbd>?</kbd></div><div><span>Close overlay</span><kbd>Esc</kbd></div></div>
+  </dialog>
+
+  <div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="Search and commands" hidden="">
+    <div class="palette__box">
+      <div class="palette__input"><svg class="icon"><use href="#i-search"></use></svg><input id="palette-input" type="search" placeholder="Search transactions or run a command" autocomplete="off" aria-controls="palette-results"><kbd>Esc</kbd></div>
+      <div class="palette__results" id="palette-results" role="listbox" aria-label="Results"></div>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toasts" aria-live="polite" aria-atomic="false"></div>
+
+
+</body></html>

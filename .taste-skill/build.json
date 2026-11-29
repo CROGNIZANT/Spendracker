@@ -1,0 +1,11 @@
+{
+ "page": "index.html",
+ "url": null,
+ "root": null,
+ "kind": "software",
+ "category": "personal spend tracker app",
+ "primary": "Add an expense",
+ "rounds": 3,
+ "start": "2026-11-28T19:05:46.734Z",
+ "by": "gate.mjs --start"
+}

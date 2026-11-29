@@ -1,0 +1,54 @@
+{
+  "decision": "Use the descriptive name Spend Tracker. No coined brand name is claimed, so no trade-name conflict is asserted.",
+  "searched": true,
+  "queries": [
+    {
+      "query": "Tallyra: Expense Tracker app finance",
+      "result": "Rejected: an existing iOS/Android expense tracker named Tallyra."
+    },
+    {
+      "query": "Vellaris budget finance app",
+      "result": "Rejected: existing tax, banking and software businesses use the name."
+    },
+    {
+      "query": "Kindra expense tracker budget app",
+      "result": "Rejected: existing money, wellness and family apps use the name."
+    },
+    {
+      "query": "Numario budget expense app",
+      "result": "Rejected: existing company and finance-related uses."
+    },
+    {
+      "query": "Ledgera app budget expense finance",
+      "result": "Rejected: several existing personal finance and accounting apps."
+    },
+    {
+      "query": "Pennora app budget spend finance",
+      "result": "Rejected: existing expense tracker and banking template."
+    },
+    {
+      "query": "Spendora app",
+      "result": "Rejected: several existing budgeting apps."
+    },
+    {
+      "query": "Orova, Cirra, Fenro finance apps",
+      "result": "Rejected: existing finance, AI and cost-of-living products."
+    },
+    {
+      "query": "Navira personal finance app",
+      "result": "Rejected: existing personal finance planning app."
+    },
+    {
+      "query": "Selora finance app",
+      "result": "Rejected: existing POS and finance businesses."
+    },
+    {
+      "query": "Talligram, Pennygraph apps",
+      "result": "Rejected: existing app and surname uses."
+    },
+    {
+      "query": "Kirava budget expense finance app",
+      "result": "Rejected: existing automation and beauty businesses."
+    }
+  ]
+}
